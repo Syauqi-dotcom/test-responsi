@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>ResponsiJunpro</RootNamespace>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <!-- Ikon file .exe. Hanya dipakai kalau logo.ico ada di folder ini -->
+    <ApplicationIcon Condition="Exists('logo.ico')">logo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Copy file logo ke folder output (bin/...) supaya bisa dibaca saat aplikasi jalan.
+         Dipakai oleh method PasangLogo() di Form1.cs -->
+    <None Update="logo.png" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="logo.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql" Version="8.0.1" />
+  </ItemGroup>
+
+</Project>
