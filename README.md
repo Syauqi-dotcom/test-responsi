@@ -10,11 +10,10 @@ Aplikasi Windows Forms (C#) untuk mengelola data karyawan dan departemen. Databa
 ├── ResponsiJunpro/
 │   ├── ResponsiJunpro.csproj
 │   ├── Program.cs
-│   ├── Form1.cs              logika koneksi dan CRUD
+│   ├── Form1.cs              logika koneksi, CRUD, panel Cek Ongkir (dikomentari)
 │   ├── Form1.Designer.cs     tampilan form
 │   ├── Form1.resx
-│   ├── Api.cs                akses REST API (Modul 10, masih dikomentari)
-│   └── FormApi.cs            form Cek Ongkir (Modul 10, masih dikomentari)
+│   └── Api.cs                akses REST API (Modul 10, masih dikomentari)
 ├── database/
 │   ├── 01_tabel.sql          tabel departemen, jabatan, karyawan
 │   ├── 02_data_departemen.sql

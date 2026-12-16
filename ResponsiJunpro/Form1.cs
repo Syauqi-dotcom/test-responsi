@@ -16,80 +16,147 @@ namespace ResponsiJunpro
         {
             InitializeComponent();
             PasangLogo();
-            // [API] Hapus tanda // di baris bawah untuk menampilkan tombol "Cek Ongkir"
-            // TambahTombolApi();
+            // SusunTampilanApi();
+            // IsiAutocomplete();
         }
 
-        // =====================================================================
-        // [API] TOMBOL CEK ONGKIR (MODUL 10)  >>> BELUM AKTIF <<<
-        // Menambah tombol di kiri bawah form yang membuka FormApi.
-        // Cara mengaktifkan: aktifkan Api.cs dan FormApi.cs, hapus /* dan */
-        // di bawah, lalu hapus // pada TambahTombolApi() di constructor.
-        // =====================================================================
+        // API Cek Ongkir (Modul 10), belum aktif
         /*
-        private void TambahTombolApi()
+        private readonly IApiService api = new Api(); //Abstraksi
+
+        private GroupBox grpOngkir = new GroupBox();
+        private TextBox tbAsal = new TextBox();
+        private TextBox tbTujuan = new TextBox();
+        private TextBox tbBerat = new TextBox();
+        private RadioButton rbPos = new RadioButton();
+        private RadioButton rbJne = new RadioButton();
+        private RadioButton rbTiki = new RadioButton();
+        private Button btnCekHarga = new Button();
+        private GroupBox grpHasil = new GroupBox();
+        private Label lblHasil = new Label();
+
+        private void SusunTampilanApi()
         {
-            Button btn_Api = new Button();
-            btn_Api.Name = "btn_Api";
-            btn_Api.Text = "Cek Ongkir";
-            btn_Api.Location = new Point(45, 453);   // sejajar tombol Load Data
-            btn_Api.Size = new Size(110, 25);
-            btn_Api.Click += (s, e) =>
+            ClientSize = new Size(1110, ClientSize.Height);
+
+            grpOngkir.Text = "Cek Harga Ongkir";
+            grpOngkir.SetBounds(800, 20, 290, 440);
+            Controls.Add(grpOngkir);
+
+            grpOngkir.Controls.Add(new Label { Text = "Kota / Kabupaten Asal", Location = new Point(15, 25), AutoSize = true });
+            tbAsal.SetBounds(15, 45, 260, 23);
+            grpOngkir.Controls.Add(tbAsal);
+
+            grpOngkir.Controls.Add(new Label { Text = "Kota / Kabupaten Tujuan", Location = new Point(15, 80), AutoSize = true });
+            tbTujuan.SetBounds(15, 100, 260, 23);
+            grpOngkir.Controls.Add(tbTujuan);
+
+            grpOngkir.Controls.Add(new Label { Text = "Berat (gram)", Location = new Point(15, 135), AutoSize = true });
+            tbBerat.SetBounds(15, 155, 260, 23);
+            grpOngkir.Controls.Add(tbBerat);
+
+            rbPos.Text = "POS"; rbPos.SetBounds(15, 190, 60, 24);
+            rbJne.Text = "JNE"; rbJne.SetBounds(85, 190, 60, 24); rbJne.Checked = true;
+            rbTiki.Text = "TIKI"; rbTiki.SetBounds(155, 190, 60, 24);
+            grpOngkir.Controls.AddRange(new Control[] { rbPos, rbJne, rbTiki });
+
+            btnCekHarga.Text = "Cek Harga Layanan";
+            btnCekHarga.SetBounds(15, 225, 260, 30);
+            btnCekHarga.Click += btnCekHarga_Click;
+            grpOngkir.Controls.Add(btnCekHarga);
+
+            grpHasil.Text = "Detail Layanan";
+            grpHasil.SetBounds(15, 270, 260, 155);
+            lblHasil.SetBounds(10, 22, 240, 125);
+            grpHasil.Controls.Add(lblHasil);
+            grpOngkir.Controls.Add(grpHasil);
+        }
+
+        private void IsiAutocomplete()
+        {
+            try
             {
-                using (FormApi formApi = new FormApi())
+                List<string> daftar = api.GetDaftarNama();
+                foreach (string nama in daftar)
                 {
-                    formApi.ShowDialog(this);   // buka sebagai jendela dialog
+                    tbAsal.AutoCompleteCustomSource.Add(nama);
+                    tbTujuan.AutoCompleteCustomSource.Add(nama);
                 }
-            };
-            Controls.Add(btn_Api);
+                tbAsal.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                tbAsal.AutoCompleteSource = AutoCompleteSource.CustomSource;
+                tbTujuan.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                tbTujuan.AutoCompleteSource = AutoCompleteSource.CustomSource;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Gagal memuat daftar dari API: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void btnCekHarga_Click(object sender, EventArgs e)
+        {
+            if (!int.TryParse(tbBerat.Text, out int berat) || berat <= 0)
+            {
+                MessageBox.Show("Berat harus berupa angka lebih dari 0!", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            string kurir = rbPos.Checked ? "pos" : rbTiki.Checked ? "tiki" : "jne";
+
+            try
+            {
+                int idAsal = api.GetIdByNama(tbAsal.Text);
+                int idTujuan = api.GetIdByNama(tbTujuan.Text);
+                if (idAsal == -1 || idTujuan == -1)
+                {
+                    MessageBox.Show("Kota asal / tujuan tidak ditemukan!", "Peringatan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                List<string> daftarLayanan = api.GetLayanan(idAsal, idTujuan, berat, kurir);
+                TampilkanDaftar(daftarLayanan);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message, "Gagal", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void TampilkanDaftar(List<string> daftarLayanan)
+        {
+            lblHasil.Text = "";
+            foreach (string layanan in daftarLayanan)
+            {
+                lblHasil.Text += "- " + layanan + "\n";
+            }
         }
         */
 
-        // =====================================================================
-        // GANTI LOGO
-        // Cara pakai:
-        //   1. Taruh file gambar logo dengan nama "logo.png" di folder ResponsiJunpro/
-        //      (satu folder dengan Form1.cs). Format .jpg juga bisa, tinggal ganti
-        //      nama file di variabel fileLogo di bawah.
-        //   2. (Opsional) Taruh juga "logo.ico" di folder yang sama untuk ikon
-        //      jendela (pojok kiri atas) dan ikon file .exe.
-        //   3. Build/run ulang. File-nya otomatis ikut ter-copy ke folder output
-        //      (sudah diatur di ResponsiJunpro.csproj).
-        // Kalau file tidak ditemukan, logo tetap pakai tulisan "LogoKu!" bawaan.
-        // =====================================================================
+        // Ganti logo dengan logo.png dan ikon dengan logo.ico
         private void PasangLogo()
         {
-            // Lokasi file dicari di folder tempat .exe berjalan (bin/Debug/...)
             string fileLogo = Path.Combine(AppContext.BaseDirectory, "logo.png");
             string fileIkon = Path.Combine(AppContext.BaseDirectory, "logo.ico");
 
-            // --- Gambar logo di kiri atas form ---
             if (File.Exists(fileLogo))
             {
-                // Buat PictureBox dengan posisi & ukuran yang sama persis
-                // dengan label lbl_Logo, supaya tata letak form tidak berubah
                 PictureBox pic_Logo = new PictureBox();
                 pic_Logo.Name = "pic_Logo";
-                pic_Logo.Location = lbl_Logo.Location;   // posisi sama (20, 42)
-                pic_Logo.Size = lbl_Logo.Size;           // ukuran sama (100 x 60)
-                pic_Logo.BackColor = lbl_Logo.BackColor; // latar sama (Azure)
-
-                // Zoom = gambar diperbesar/diperkecil supaya muat, tanpa gepeng
+                pic_Logo.Location = lbl_Logo.Location;
+                pic_Logo.Size = lbl_Logo.Size;
+                pic_Logo.BackColor = lbl_Logo.BackColor;
                 pic_Logo.SizeMode = PictureBoxSizeMode.Zoom;
                 pic_Logo.Image = Image.FromFile(fileLogo);
 
-                // Sembunyikan label lama, lalu tampilkan PictureBox penggantinya
                 lbl_Logo.Visible = false;
                 Controls.Add(pic_Logo);
             }
 
-            // --- Ikon jendela (pojok kiri atas & taskbar) ---
             if (File.Exists(fileIkon))
             {
                 this.Icon = new Icon(fileIkon);
             }
 
-            // Judul jendela (sebelumnya "Form1"). Ganti sesuai keinginan.
             this.Text = "Data Karyawan";
         }
 
