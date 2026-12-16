@@ -16,7 +16,34 @@ namespace ResponsiJunpro
         {
             InitializeComponent();
             PasangLogo();
+            // [API] Hapus tanda // di baris bawah untuk menampilkan tombol "Cek Ongkir"
+            // TambahTombolApi();
         }
+
+        // =====================================================================
+        // [API] TOMBOL CEK ONGKIR (MODUL 10)  >>> BELUM AKTIF <<<
+        // Menambah tombol di kiri bawah form yang membuka FormApi.
+        // Cara mengaktifkan: aktifkan Api.cs dan FormApi.cs, hapus /* dan */
+        // di bawah, lalu hapus // pada TambahTombolApi() di constructor.
+        // =====================================================================
+        /*
+        private void TambahTombolApi()
+        {
+            Button btn_Api = new Button();
+            btn_Api.Name = "btn_Api";
+            btn_Api.Text = "Cek Ongkir";
+            btn_Api.Location = new Point(45, 453);   // sejajar tombol Load Data
+            btn_Api.Size = new Size(110, 25);
+            btn_Api.Click += (s, e) =>
+            {
+                using (FormApi formApi = new FormApi())
+                {
+                    formApi.ShowDialog(this);   // buka sebagai jendela dialog
+                }
+            };
+            Controls.Add(btn_Api);
+        }
+        */
 
         // =====================================================================
         // GANTI LOGO

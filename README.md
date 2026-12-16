@@ -1,8 +1,5 @@
 # Responsi Junior Project
 
-Barbara Neanake Ajiesti
-22/494495/TK/54238
-
 Aplikasi Windows Forms (C#) untuk mengelola data karyawan dan departemen. Database memakai PostgreSQL, dan semua operasi CRUD lewat fungsi yang ada di database (`kr_select`, `kr_insert`, `kr_update`, `kr_delete`).
 
 ## Isi repository
@@ -15,12 +12,16 @@ Aplikasi Windows Forms (C#) untuk mengelola data karyawan dan departemen. Databa
 │   ├── Program.cs
 │   ├── Form1.cs              logika koneksi dan CRUD
 │   ├── Form1.Designer.cs     tampilan form
-│   └── Form1.resx
+│   ├── Form1.resx
+│   ├── Api.cs                akses REST API (Modul 10, masih dikomentari)
+│   └── FormApi.cs            form Cek Ongkir (Modul 10, masih dikomentari)
 ├── database/
 │   ├── 01_tabel.sql          tabel departemen, jabatan, karyawan
 │   ├── 02_data_departemen.sql
 │   └── 03_fungsi.sql         kr_select, kr_insert, kr_update, kr_delete
 └── docs/
+    ├── database-diagram.drawio  diagram database (sumber, buka di draw.io)
+    ├── database-diagram.png     hasil ekspor diagram
     ├── LaporanPengerjaan.pdf
     ├── Worksheet_Responsi.docx
     ├── Worksheet_Responsi.pdf
@@ -33,7 +34,7 @@ Buat database `Responsi` di pgAdmin, lalu jalankan file di folder `database/` se
 
 Koneksi diatur di `Form1.cs` pada variabel `connString`. Sesuaikan `Password` dengan password PostgreSQL masing-masing.
 
-![ERD](docs/screenshots/erd.png)
+![Struktur database](docs/database-diagram.png)
 
 | Tabel | Kolom |
 |---|---|
